@@ -3,10 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seitentitel</title>
+    <title>Spartöpfe Übersicht</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hauptüberschrift</h1>
-    <p>Inhalt der Seite...</p>
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Finanzübersicht</p>
+            <h1>Spartöpfe im Blick behalten</h1>
+            <p class="subtitle">Verwalte monatliche Zuflüsse, Ausgaben und Freigaben für Person A, Person B und den Supervisor.</p>
+        </div>
+        <div class="role-selector">
+            <label for="role">Aktueller Account</label>
+            <select id="role">
+                <option value="person-a">Person A</option>
+                <option value="person-b">Person B</option>
+                <option value="supervisor">Supervisor</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <section class="grid">
+            <div class="card">
+                <h2>Kontostand</h2>
+                <p class="balance" id="total-balance">0,00 €</p>
+                <p class="hint">Alle Spartöpfe zusammen ergeben den Kontostand.</p>
+                <div class="form-row">
+                    <label for="start-balance">Startkontostand</label>
+                    <input type="number" id="start-balance" min="0" step="0.01" placeholder="z. B. 2000">
+                </div>
+                <button id="apply-start" class="primary">Startkontostand setzen</button>
+                <p class="helper">Der Startkontostand wird gleichmäßig auf alle Töpfe verteilt.</p>
+            </div>
+
+            <div class="card">
+                <h2>Monatliche Zuflüsse (Supervisor)</h2>
+                <div id="inflow-list" class="stack"></div>
+                <button id="apply-inflows" class="primary">Monatliche Zuflüsse verbuchen</button>
+                <p class="helper">Nur der Supervisor kann Zuflüsse anpassen und monatlich verbuchen.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Ausgabe erfassen</h2>
+                <span class="badge" id="role-badge">Person A</span>
+            </div>
+            <form id="expense-form" class="expense-form">
+                <div class="form-row">
+                    <label for="expense-pot">Spartopf</label>
+                    <select id="expense-pot"></select>
+                </div>
+                <div class="form-row">
+                    <label for="expense-note">Bemerkung</label>
+                    <input type="text" id="expense-note" placeholder="z. B. Supermarkt">
+                </div>
+                <div class="form-row">
+                    <label for="expense-value">Wert (€)</label>
+                    <input type="number" id="expense-value" min="0.01" step="0.01" placeholder="z. B. 45">
+                </div>
+                <button class="primary" type="submit">Ausgabe speichern</button>
+                <p class="helper">Ausgaben werden zunächst als „ausstehend" markiert.</p>
+            </form>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h2>Spartöpfe</h2>
+                <div id="pots" class="pots"></div>
+            </div>
+            <div class="card">
+                <h2>Ausgabenliste</h2>
+                <div id="expenses" class="stack"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="mechanik.js"></script>
 </body>
 </html>
